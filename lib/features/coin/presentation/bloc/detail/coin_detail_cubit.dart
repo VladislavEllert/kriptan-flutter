@@ -21,7 +21,7 @@ class CoinDetailCubit extends Cubit<CoinDetailState> {
       // original LoadException, unlike (a, b).wait with its ParallelWaitError.
       final results = await Future.wait([
         _repository.getCoin(_coinId),
-        _repository.getCoins(page: 1, perPage: _rankingSize),
+        _loadRanking(),
       ]);
       if (isClosed) return;
       final coin = results[0] as CoinModel;
@@ -35,6 +35,14 @@ class CoinDetailCubit extends Cubit<CoinDetailState> {
     } on LoadException catch (error) {
       if (isClosed) return;
       emit(CoinDetailFailure(error));
+    }
+  }
+
+  Future<List<CoinModel>> _loadRanking() async {
+    try {
+      return await _repository.getCoins(page: 1, perPage: _rankingSize);
+    } on LoadException {
+      return [];
     }
   }
 
