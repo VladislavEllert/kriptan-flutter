@@ -30,8 +30,6 @@ final class NetworkCoinDataSource implements ICoinDataSource {
       throw const BadResponseException();
     } on FormatException {
       throw const BadResponseException();
-    } on TypeError {
-      throw const BadResponseException();
     }
   }
 

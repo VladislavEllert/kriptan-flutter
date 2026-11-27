@@ -22,9 +22,12 @@ final class CoinApi {
       },
     );
     final items = response.data ?? (throw const FormatException('Empty body'));
-    return items
-        .map((item) => CoinMarketDto.fromJson(item as Map<String, dynamic>))
-        .toList();
+    return items.map((item) {
+      if (item is! Map<String, dynamic>) {
+        throw const FormatException('Market item is not an object');
+      }
+      return CoinMarketDto.fromJson(item);
+    }).toList();
   }
 
   Future<CoinDetailDto> getCoin(String id) async {
