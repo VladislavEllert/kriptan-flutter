@@ -15,7 +15,8 @@ extension CoinFormat on CoinModel {
 
   String get displayLow24h => _formatPrice(low24h);
 
-  String get displayAth => '${_formatPrice(ath)} · ${athDate.substring(0, 10)}';
+  String get displayAth =>
+      '${_formatPrice(ath)} · ${athDate?.substring(0, 10) ?? _noValue}';
 
   String get displayChange {
     final percent = priceChangePercentage24h;

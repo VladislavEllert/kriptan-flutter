@@ -32,7 +32,7 @@ extension CoinDetailDtoMapper on CoinDetailDto {
     symbol: symbol,
     name: name,
     image: image.large,
-    currentPrice: marketData.currentPrice[_currency] ?? 0,
+    currentPrice: marketData.currentPrice[_currency],
     marketCap: marketData.marketCap[_currency]?.toInt() ?? 0,
     marketCapRank: marketCapRank,
     totalVolume: marketData.totalVolume[_currency] ?? 0,
@@ -42,8 +42,8 @@ extension CoinDetailDtoMapper on CoinDetailDto {
     circulatingSupply: marketData.circulatingSupply,
     totalSupply: marketData.totalSupply,
     maxSupply: marketData.maxSupply,
-    ath: marketData.ath[_currency] ?? 0,
-    athDate: marketData.athDate[_currency] ?? lastUpdated,
+    ath: marketData.ath[_currency],
+    athDate: marketData.athDate[_currency],
     lastUpdated: lastUpdated,
   );
 }

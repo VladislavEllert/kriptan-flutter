@@ -23,7 +23,7 @@ final class CoinModel {
   final String symbol;
   final String name;
   final String image;
-  final double currentPrice;
+  final double? currentPrice;
   final int marketCap;
   final int? marketCapRank;
   final double totalVolume;
@@ -33,7 +33,7 @@ final class CoinModel {
   final double? circulatingSupply;
   final double? totalSupply;
   final double? maxSupply;
-  final double ath;
-  final String athDate;
+  final double? ath;
+  final String? athDate;
   final String lastUpdated;
 }
