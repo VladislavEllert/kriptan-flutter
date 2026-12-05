@@ -5,10 +5,16 @@ import 'package:kriptan/common/theme/theme_cubit.dart';
 import 'package:kriptan/l10n/app_localizations.dart';
 
 class AppScaffold extends StatelessWidget {
-  const AppScaffold({super.key, required this.title, required this.body});
+  const AppScaffold({
+    super.key,
+    required this.title,
+    required this.body,
+    this.actions = const [],
+  });
 
   final String title;
   final Widget body;
+  final List<Widget> actions;
 
   @override
   Widget build(BuildContext context) {
@@ -18,6 +24,7 @@ class AppScaffold extends StatelessWidget {
       appBar: AppBar(
         title: Text(title, style: const TextStyle(fontWeight: FontWeight.bold)),
         actions: [
+          ...actions,
           TextButton(
             onPressed: context.read<LocaleCubit>().toggle,
             child: Tooltip(
