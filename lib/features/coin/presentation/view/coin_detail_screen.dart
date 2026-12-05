@@ -12,6 +12,7 @@ import 'package:kriptan/features/coin/presentation/view/widgets/change_pill.dart
 import 'package:kriptan/features/coin/presentation/view/widgets/coin_logo.dart';
 import 'package:kriptan/features/coin/presentation/view/widgets/coin_row.dart';
 import 'package:kriptan/features/coin/presentation/view/widgets/info_section.dart';
+import 'package:kriptan/features/favorites/presentation/favorites_cubit.dart';
 import 'package:kriptan/l10n/app_localizations.dart';
 
 class CoinDetailScreen extends StatelessWidget {
@@ -74,23 +75,43 @@ class _CoinDetails extends StatelessWidget {
                 spacing: AppTheme.spacingMedium,
                 children: [
                   CoinLogo(coin: coin),
-                  Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        coin.displaySymbol,
-                        style: theme.textTheme.titleMedium?.copyWith(
-                          fontWeight: FontWeight.bold,
-                        ),
-                      ),
-                      if (rank != null)
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
                         Text(
-                          l10n.rank(rank),
-                          style: theme.textTheme.bodySmall?.copyWith(
-                            color: theme.colorScheme.onSurfaceVariant,
+                          coin.displaySymbol,
+                          style: theme.textTheme.titleMedium?.copyWith(
+                            fontWeight: FontWeight.bold,
                           ),
                         ),
-                    ],
+                        if (rank != null)
+                          Text(
+                            l10n.rank(rank),
+                            style: theme.textTheme.bodySmall?.copyWith(
+                              color: theme.colorScheme.onSurfaceVariant,
+                            ),
+                          ),
+                      ],
+                    ),
+                  ),
+                  BlocBuilder<FavoritesCubit, List<CoinModel>>(
+                    builder: (context, favorites) {
+                      final isFavorite = favorites.any(
+                        (favorite) => favorite.id == coin.id,
+                      );
+                      return IconButton(
+                        tooltip: isFavorite
+                            ? l10n.actionRemoveFavorite
+                            : l10n.actionAddFavorite,
+                        icon: Icon(
+                          isFavorite ? Icons.star : Icons.star_border,
+                          color: isFavorite ? theme.colorScheme.primary : null,
+                        ),
+                        onPressed: () =>
+                            context.read<FavoritesCubit>().toggle(coin),
+                      );
+                    },
                   ),
                 ],
               ),

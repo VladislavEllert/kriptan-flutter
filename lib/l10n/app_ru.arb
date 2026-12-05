@@ -30,5 +30,20 @@
   "errorTimeout": "Сервер слишком долго не отвечает.",
   "errorTooManyRequests": "Слишком много запросов к CoinGecko. Подождите минуту и повторите.",
   "errorServer": "Ошибка сервера ({code}).",
-  "errorBadResponse": "Сервер прислал данные в неожиданном формате."
+  "errorBadResponse": "Сервер прислал данные в неожиданном формате.",
+  "favoritesTitle": "Избранное",
+  "favoritesEmpty": "Пока нет избранных монет",
+  "actionAddFavorite": "Добавить в избранное",
+  "actionRemoveFavorite": "Удалить из избранного",
+  "cachedDataNotice": "Показаны сохранённые данные",
+  "selectCoin": "Выберите монету",
+  "actionExport": "Экспорт избранного",
+  "exportCsv": "Экспорт в CSV",
+  "exportJson": "Экспорт в JSON",
+  "exportText": "Экспорт текстом",
+  "exportDownloaded": "Файл скачан",
+  "exportSavedTo": "Сохранено: {path}",
+  "@exportSavedTo": {"placeholders":{"path":{"type":"String"}}},
+  "exportFailed": "Не удалось сохранить файл",
+  "exportUnsupported": "Экспорт не поддерживается на этой платформе"
 }

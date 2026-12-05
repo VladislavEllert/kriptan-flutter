@@ -3,7 +3,7 @@ import 'package:json_annotation/json_annotation.dart';
 part 'coin_detail_dto.g.dart';
 
 // GET /coins/{id}. Prices come as maps keyed by currency: {"usd": 75977, ...}.
-@JsonSerializable()
+@JsonSerializable(createToJson: false)
 class CoinDetailDto {
   const CoinDetailDto({
     required this.id,
@@ -27,7 +27,7 @@ class CoinDetailDto {
   final String lastUpdated;
 }
 
-@JsonSerializable()
+@JsonSerializable(createToJson: false)
 class CoinImageDto {
   const CoinImageDto({required this.large});
 
@@ -37,7 +37,7 @@ class CoinImageDto {
   final String large;
 }
 
-@JsonSerializable()
+@JsonSerializable(createToJson: false)
 class MarketDataDto {
   const MarketDataDto({
     required this.currentPrice,
