@@ -3,8 +3,8 @@ targets:
     builders:
       json_serializable:
         options:
-          # The app only reads data, toJson is not needed.
-          create_to_json: false
+          # StoredCoinDto is written back to disk, so every DTO gets toJson.
+          create_to_json: true
           # A response of the wrong shape throws CheckedFromJsonException with
           # the field name instead of a bare TypeError.
           checked: true

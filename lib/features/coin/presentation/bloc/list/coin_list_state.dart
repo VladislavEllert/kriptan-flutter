@@ -25,6 +25,7 @@ final class CoinListLoaded extends CoinListState {
     required this.hasMore,
     this.isLoadingMore = false,
     this.loadMoreError,
+    this.fromCache = false,
   });
 
   // Every coin loaded so far, without the search filter.
@@ -35,6 +36,9 @@ final class CoinListLoaded extends CoinListState {
 
   // The next page failed: loaded coins stay, "Retry" is shown under the list.
   final LoadException? loadMoreError;
+
+  // At least one part of the list came from the local cache.
+  final bool fromCache;
 
   // Search filters only the loaded coins: CoinGecko /coins/markets has no
   // search by name.
@@ -59,6 +63,7 @@ final class CoinListLoaded extends CoinListState {
     bool? hasMore,
     bool? isLoadingMore,
     LoadException? loadMoreError,
+    bool? fromCache,
   }) => CoinListLoaded(
     query: query ?? this.query,
     loadedCoins: loadedCoins ?? this.loadedCoins,
@@ -66,5 +71,6 @@ final class CoinListLoaded extends CoinListState {
     hasMore: hasMore ?? this.hasMore,
     isLoadingMore: isLoadingMore ?? this.isLoadingMore,
     loadMoreError: loadMoreError,
+    fromCache: fromCache ?? this.fromCache,
   );
 }

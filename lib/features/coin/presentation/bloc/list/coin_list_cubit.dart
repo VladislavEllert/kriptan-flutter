@@ -13,14 +13,15 @@ class CoinListCubit extends Cubit<CoinListState> {
   Future<void> load() async {
     emit(CoinListLoading(query: state.query));
     try {
-      final coins = await _repository.getCoins(page: 1, perPage: pageSize);
+      final result = await _repository.getCoins(page: 1, perPage: pageSize);
       if (isClosed) return;
       emit(
         CoinListLoaded(
           query: state.query,
-          loadedCoins: coins,
+          loadedCoins: result.coins,
           loadedPages: 1,
-          hasMore: coins.length == pageSize,
+          hasMore: result.coins.length == pageSize,
+          fromCache: result.fromCache,
         ),
       );
     } on LoadException catch (error) {
@@ -59,20 +60,21 @@ class CoinListCubit extends Cubit<CoinListState> {
     // page instead of skipping it.
     final nextPage = current.loadedPages + 1;
     try {
-      final next = await _repository.getCoins(
+      final result = await _repository.getCoins(
         page: nextPage,
         perPage: pageSize,
       );
       if (isClosed) return;
       final known = {for (final coin in current.loadedCoins) coin.id};
       // Prices move between requests, so a coin can shift to the next page.
-      final fresh = next.where((coin) => !known.contains(coin.id));
+      final fresh = result.coins.where((coin) => !known.contains(coin.id));
       emit(
         _latest.copyWith(
           loadedCoins: [...current.loadedCoins, ...fresh],
           loadedPages: nextPage,
-          hasMore: next.length == pageSize,
+          hasMore: result.coins.length == pageSize,
           isLoadingMore: false,
+          fromCache: current.fromCache || result.fromCache,
         ),
       );
     } on LoadException catch (error) {

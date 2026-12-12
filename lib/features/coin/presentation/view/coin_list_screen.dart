@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
+import 'package:kriptan/common/navigation/app_router.dart';
 import 'package:kriptan/common/theme/app_theme.dart';
 import 'package:kriptan/common/widgets/app_scaffold.dart';
 import 'package:kriptan/common/widgets/load_error_view.dart';
@@ -19,6 +21,18 @@ class CoinListScreen extends StatelessWidget {
     final cubit = context.read<CoinListCubit>();
     return AppScaffold(
       title: l10n.appTitle,
+      actions: [
+        IconButton(
+          tooltip: l10n.favoritesTitle,
+          icon: const Icon(Icons.star_border),
+          onPressed: () {
+            final router = GoRouter.of(context);
+            if (router.state.uri.path != AppRoutes.favorites) {
+              router.push(AppRoutes.favorites);
+            }
+          },
+        ),
+      ],
       body: Center(
         child: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: AppTheme.contentMaxWidth),
@@ -45,6 +59,7 @@ class CoinListScreen extends StatelessWidget {
                     ),
                     CoinListLoaded() => Column(
                       children: [
+                        if (state.fromCache) const _CachedDataBanner(),
                         const CoinListHeader(),
                         Expanded(child: _CoinList(state: state)),
                       ],
@@ -126,6 +141,42 @@ class _Footer extends StatelessWidget {
               error: error,
               onRetry: context.read<CoinListCubit>().loadMore,
             ),
+    );
+  }
+}
+
+class _CachedDataBanner extends StatelessWidget {
+  const _CachedDataBanner();
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final theme = Theme.of(context);
+    return Container(
+      width: double.infinity,
+      color: theme.colorScheme.surfaceContainerHighest,
+      padding: const EdgeInsets.symmetric(
+        horizontal: AppTheme.spacingLarge,
+        vertical: AppTheme.spacingSmall,
+      ),
+      child: Row(
+        spacing: AppTheme.spacingSmall,
+        children: [
+          Icon(
+            Icons.cloud_off,
+            size: 18,
+            color: theme.colorScheme.onSurfaceVariant,
+          ),
+          Expanded(
+            child: Text(
+              l10n.cachedDataNotice,
+              style: theme.textTheme.bodySmall?.copyWith(
+                color: theme.colorScheme.onSurfaceVariant,
+              ),
+            ),
+          ),
+        ],
+      ),
     );
   }
 }

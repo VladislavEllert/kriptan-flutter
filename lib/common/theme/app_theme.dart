@@ -8,6 +8,8 @@ abstract final class AppTheme {
   static const double avatarSize = 36;
   static const double changePillWidth = 84;
   static const double contentMaxWidth = 720;
+  static const double wideBreakpoint = 840;
+  static const double masterPaneWidth = 400;
 
   static final ThemeData dark = _build(
     ColorScheme.fromSeed(

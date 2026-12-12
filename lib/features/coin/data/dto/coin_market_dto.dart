@@ -3,7 +3,7 @@ import 'package:json_annotation/json_annotation.dart';
 part 'coin_market_dto.g.dart';
 
 // One item of GET /coins/markets.
-@JsonSerializable()
+@JsonSerializable(createToJson: false)
 class CoinMarketDto {
   const CoinMarketDto({
     required this.id,

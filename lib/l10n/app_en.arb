@@ -45,5 +45,20 @@
       "code": {"type": "String"}
     }
   },
-  "errorBadResponse": "The server sent data in an unexpected format."
+  "errorBadResponse": "The server sent data in an unexpected format.",
+  "favoritesTitle": "Favorites",
+  "favoritesEmpty": "No favorite coins yet",
+  "actionAddFavorite": "Add to favorites",
+  "actionRemoveFavorite": "Remove from favorites",
+  "cachedDataNotice": "Showing saved data",
+  "selectCoin": "Select a coin",
+  "actionExport": "Export favorites",
+  "exportCsv": "Export as CSV",
+  "exportJson": "Export as JSON",
+  "exportText": "Export as text",
+  "exportDownloaded": "File downloaded",
+  "exportSavedTo": "Saved to {path}",
+  "@exportSavedTo": {"placeholders":{"path":{"type":"String"}}},
+  "exportFailed": "Could not save the file",
+  "exportUnsupported": "Export is not supported on this platform"
 }

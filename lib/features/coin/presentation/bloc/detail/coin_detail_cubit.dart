@@ -40,7 +40,8 @@ class CoinDetailCubit extends Cubit<CoinDetailState> {
 
   Future<List<CoinModel>> _loadRanking() async {
     try {
-      return await _repository.getCoins(page: 1, perPage: _rankingSize);
+      final page = await _repository.getCoins(page: 1, perPage: _rankingSize);
+      return page.coins;
     } on LoadException {
       return [];
     }
